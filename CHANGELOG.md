@@ -11,7 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Updated Node to [v24.23.0](https://github.com/nodejs/node/releases/tag/v24.23.0)
-- Updated djLint to [v1.54.2](https://github.com/djlint/djLint/releases/tag/v1.54.2)
+- Updated djLint to [v1.54.6](https://github.com/djlint/djLint/releases/tag/v1.54.6)
+- Updated Poetry to [2.5.3](https://github.com/python-poetry/poetry/releases/tag/2.5.3)
+- Updated Prettier to [3.10.2](https://github.com/prettier/prettier/releases/tag/3.10.2)
+- Updated Django Debug Toolbar to [9.0.0](https://github.com/django-commons/django-debug-toolbar/releases/tag/9.0.0)
 
 ### Deprecated
 ### Removed
