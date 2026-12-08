@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 ### Security
 
-- Removed explicit install for `ca-certificates` as it is now included upstream
+- Removed explicit installs for `ca-certificates` and `libbrotli1` as they are now included upstream
 
 ## [1.31.0](https://github.com/nationalarchives/docker/compare/v1.30.1...v1.31.0) - 2026-11-23
 
