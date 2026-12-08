@@ -50,7 +50,7 @@ RUN apt-get update; \
 # want to install to help with development
 # ==========================================
 ENV RUFF_VERSION=0.17.6 \
-    DJLINT_VERSION=1.54.6 \
+    DJLINT_VERSION=1.54.5 \
     DJANGO_DEBUG_TOOLBAR_VERSION=9.0.0 \
     PRETTIER_VERSION=3.10.2 \
     TNA_RUFF_CONFIG_VERSION=0.2.0 \
