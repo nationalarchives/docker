@@ -89,9 +89,7 @@ ENV RUFF_CACHE_DIR=/home/app/.ruff_cache
 
 # ==========================================
 # Install the tools required for linting and
-# fixing CSS and JavaScript whilst excluding
-# any packages that we publish from adhering
-# to the cooldown period
+# fixing CSS and JavaScript
 # ==========================================
 # hadolint ignore=SC1091
 RUN . tna-nvm; \
@@ -100,9 +98,7 @@ RUN . tna-nvm; \
 
 # ==========================================
 # Install the tools required for linting and
-# fixing Python and HTML files excluding any
-# packages that we publish from the cooldown
-# period
+# fixing Python and HTML files
 # ==========================================
 RUN python -m pip install --no-cache-dir --quiet --root-user-action=ignore ruff=="$RUFF_VERSION" tna-ruff-config=="$TNA_RUFF_CONFIG_VERSION" djlint=="$DJLINT_VERSION"
 
