@@ -100,7 +100,7 @@ RUN . tna-nvm; \
 # Install the tools required for linting and
 # fixing Python and HTML files
 # ==========================================
-RUN python -m pip install --no-cache-dir --quiet --root-user-action=ignore ruff=="$RUFF_VERSION" tna-ruff-config=="$TNA_RUFF_CONFIG_VERSION" djlint=="$DJLINT_VERSION"
+RUN python -m pip install --no-cache-dir --quiet --root-user-action=ignore ruff=="$RUFF_VERSION" tna-ruff-config=="$TNA_RUFF_CONFIG_VERSION" djlint=="$DJLINT_VERSION" django-debug-toolbar=="$DJANGO_DEBUG_TOOLBAR_VERSION"
 
 # ==========================================
 # In the home directory, create two symbolic

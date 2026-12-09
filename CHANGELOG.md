@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated Poetry to [2.5.3](https://github.com/python-poetry/poetry/releases/tag/2.5.3)
 - Updated Prettier to [3.10.2](https://github.com/prettier/prettier/releases/tag/3.10.2)
 - Updated Django Debug Toolbar to [9.0.0](https://github.com/django-commons/django-debug-toolbar/releases/tag/9.0.0)
+- Moved the installation of the Python Debug Toolbar to the Dockerfile and exposed the PYTHONPATH for it in the `tna-wsgi` script
 
 ### Deprecated
 ### Removed
