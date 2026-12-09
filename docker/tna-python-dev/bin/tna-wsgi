@@ -15,6 +15,9 @@ then
   exit 1
 fi
 
+# Add the pip directory to the PYTHONPATH so the application can use the global packages
+export PYTHONPATH="$(python3 -c 'import debug_toolbar; from pathlib import Path; print(Path(debug_toolbar.__file__).parent.parent)')${PYTHONPATH:+:$PYTHONPATH}"
+
 # Make sure any mounted scripts in /home/app/.local/bin/tasks are executable
 if [ -d "/home/app/.local/bin/tasks" ]
 then

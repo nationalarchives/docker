@@ -73,9 +73,9 @@ ENV PIP_NO_CACHE_DIR=true \
 #    environment variable at build-time"
 # > docs.docker.com/build/building/variables
 # ==========================================
-ENV NODEJS_VERSION=24.22.3 \
+ENV NODEJS_VERSION=24.23.0 \
     PIP_VERSION=26.2.2 \
-    POETRY_VERSION=2.5.2 \
+    POETRY_VERSION=2.5.3 \
     NVM_VERSION=0.41.0 \
     WSGI_GUNICORN_VERSION=27.0.1
 
@@ -141,15 +141,13 @@ RUN set -eux; \
     export DEBIAN_FRONTEND=noninteractive; \
     apt-get update; \
     apt-get -y upgrade; \
-    apt-get install -y --no-install-recommends curl=8.14.1-2+deb13u7 jq=1.7.1-6+deb13u4 ca-certificates=20250419+deb13u1 libbrotli1=1.1.0-2+deb13u1; \
+    apt-get install -y --no-install-recommends curl=8.14.1-2+deb13u7 jq=1.7.1-6+deb13u4; \
     apt-get clean; \
     apt-get autoremove -y --purge; \
 	rm -rfv /var/lib/apt/lists/*
 
 # ==========================================
-# Upgrade pip to a later version - we ignore
-# the cooldown period here in case an urgent
-# security fix is needed
+# Upgrade pip to a later version
 # ==========================================
 RUN pip install --no-cache-dir --quiet --upgrade --root-user-action=ignore pip=="$PIP_VERSION"
 

@@ -50,9 +50,9 @@ RUN apt-get update; \
 # want to install to help with development
 # ==========================================
 ENV RUFF_VERSION=0.17.6 \
-    DJLINT_VERSION=1.54.0 \
-    DJANGO_DEBUG_TOOLBAR_VERSION=8.0.0 \
-    PRETTIER_VERSION=3.10.1 \
+    DJLINT_VERSION=1.54.5 \
+    DJANGO_DEBUG_TOOLBAR_VERSION=9.0.0 \
+    PRETTIER_VERSION=3.10.2 \
     TNA_RUFF_CONFIG_VERSION=0.2.0 \
     TNA_ESLINT_CONFIG_VERSION=0.2.0 \
     TNA_STYLELINT_CONFIG_VERSION=0.1.5
@@ -89,9 +89,7 @@ ENV RUFF_CACHE_DIR=/home/app/.ruff_cache
 
 # ==========================================
 # Install the tools required for linting and
-# fixing CSS and JavaScript whilst excluding
-# any packages that we publish from adhering
-# to the cooldown period
+# fixing CSS and JavaScript
 # ==========================================
 # hadolint ignore=SC1091
 RUN . tna-nvm; \
@@ -100,11 +98,9 @@ RUN . tna-nvm; \
 
 # ==========================================
 # Install the tools required for linting and
-# fixing Python and HTML files excluding any
-# packages that we publish from the cooldown
-# period
+# fixing Python and HTML files
 # ==========================================
-RUN python -m pip install --no-cache-dir --quiet --root-user-action=ignore ruff=="$RUFF_VERSION" tna-ruff-config=="$TNA_RUFF_CONFIG_VERSION" djlint=="$DJLINT_VERSION"
+RUN python -m pip install --no-cache-dir --quiet --root-user-action=ignore ruff=="$RUFF_VERSION" tna-ruff-config=="$TNA_RUFF_CONFIG_VERSION" djlint=="$DJLINT_VERSION" django-debug-toolbar=="$DJANGO_DEBUG_TOOLBAR_VERSION"
 
 # ==========================================
 # In the home directory, create two symbolic
