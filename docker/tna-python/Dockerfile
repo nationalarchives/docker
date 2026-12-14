@@ -1,6 +1,6 @@
 # hadolint global ignore=DL3059 # DL3059 is only a suggestion
 
-FROM python:3.14-slim-trixie
+FROM python:3.15-slim-trixie
 
 # ==========================================
 # Label this container image with a semantic
@@ -35,6 +35,7 @@ EXPOSE 8080/tcp
 # based on a GOV.UK proposal:
 # github.com/alphagov/govuk-rfcs/blob/main/rfc-141-application-healthchecks.md
 # ==========================================
+# hadolint ignore=DL3025
 HEALTHCHECK CMD curl --fail --insecure "$(echo "${APPLICATION_PROTOCOL:-https}" | tr '[:upper:]' '[:lower:]')://localhost:$APPLICATION_PORT/healthcheck/live/" || exit 1
 
 # ==========================================
@@ -72,12 +73,11 @@ ENV PIP_NO_CACHE_DIR=true \
 #    environment variable at build-time"
 # > docs.docker.com/build/building/variables
 # ==========================================
-ENV NODEJS_VERSION=24.16.0 \
-    PIP_VERSION=26.1 \
-    POETRY_VERSION=2.4.1 \
-    NVM_VERSION=0.40.5 \
-    WSGI_GUNICORN_VERSION=26.0.0 \
-    ASGI_UVICORN_VERSION=0.49.0
+ENV NODEJS_VERSION=24.22.3 \
+    PIP_VERSION=26.2.2 \
+    POETRY_VERSION=2.5.2 \
+    NVM_VERSION=0.41.0 \
+    WSGI_GUNICORN_VERSION=27.0.1
 
 # ==========================================
 # Create container labels containing version
@@ -90,13 +90,13 @@ LABEL uk.gov.nationalarchives.pip-version="$PIP_VERSION"
 LABEL uk.gov.nationalarchives.poetry-version="$POETRY_VERSION"
 LABEL uk.gov.nationalarchives.nvm-version="$NVM_VERSION"
 LABEL uk.gov.nationalarchives.wsgi-gunicorn-version="$WSGI_GUNICORN_VERSION"
-LABEL uk.gov.nationalarchives.asgi-uvicorn-version="$ASGI_UVICORN_VERSION"
 
 # ==========================================
 # Create a new non-root level "app" user who
 # owns a home directory where we can install
 # our scripts and libraries into
 # ==========================================
+# hadolint ignore=DL3064
 ARG USERNAME=app
 ARG USER_UID=1001
 ARG USER_GID="$USER_UID"
@@ -124,18 +124,6 @@ ENV NVM_DIR="$HOME/.nvm"
 ENV NODE_ENV=production
 
 # ==========================================
-# Set the minimum release age in days of the
-# dependency resolver of Poetry and pip to 7
-# days to act as a cooldown for new releases
-# of packages excluding packages that we own
-# and publish
-# ==========================================
-ENV COOLDOWN_PERIOD=7
-ENV POETRY_SOLVER_MIN_RELEASE_AGE="$COOLDOWN_PERIOD" \
-    POETRY_SOLVER_MIN_RELEASE_AGE_EXCLUDE="tna-frontend-jinja,tna-utilities,tna-ruff-config" \
-    PIP_UPLOADED_PRIOR_TO="P${COOLDOWN_PERIOD}D"
-
-# ==========================================
 # Ensure the `/bin/sh -c` interpreter Docker
 # executes commands through doesn't just use
 # the final operation in a pipe to determine
@@ -153,15 +141,17 @@ RUN set -eux; \
     export DEBIAN_FRONTEND=noninteractive; \
     apt-get update; \
     apt-get -y upgrade; \
-    apt-get install -y --no-install-recommends curl=8.14.1-2+deb13u3 libmagic-dev=1:5.46-5 libgnutls30t64=3.8.9-3+deb13u4; \
+    apt-get install -y --no-install-recommends curl=8.14.1-2+deb13u7 jq=1.7.1-6+deb13u4 ca-certificates=20250419+deb13u1 libbrotli1=1.1.0-2+deb13u1; \
     apt-get clean; \
     apt-get autoremove -y --purge; \
 	rm -rfv /var/lib/apt/lists/*
 
 # ==========================================
-# Upgrade pip to a later version
+# Upgrade pip to a later version - we ignore
+# the cooldown period here in case an urgent
+# security fix is needed
 # ==========================================
-RUN pip install --no-cache-dir --quiet --upgrade pip=="$PIP_VERSION"
+RUN pip install --no-cache-dir --quiet --upgrade --root-user-action=ignore pip=="$PIP_VERSION"
 
 # ==========================================
 # Create an "/app" directory in the root dir
@@ -169,7 +159,7 @@ RUN pip install --no-cache-dir --quiet --upgrade pip=="$PIP_VERSION"
 # app user to access it
 # ==========================================
 RUN mkdir -p /app; \
-    chown "${USER_UID}":"${USER_GID}" -R /app; \
+    chown "${USER_UID}:${USER_GID}" -R /app; \
     chmod 700 /app
 
 # ==========================================
@@ -197,23 +187,29 @@ ENV PATH="$POETRY_HOME/bin:$PATH"
 # ==========================================
 # Now we have finished installing everything
 # at a system level, change the current user
-# to the non-root user we created previously
-# to avoid any bad actors gaining root level
-# permissions
+# to the non-root user's numeric UID/GID, to
+# stop any bad actors being able to get root
+# level permissions
 # ==========================================
-USER app
+# hadolint ignore=DL3066
+USER "${USER_UID}:${USER_GID}"
 
 # ==========================================
-# Install Node.js using nvm using the latest
-# npm version and set it as the default
+# Copy in any configuration files, including
+# the global config for npm
+# ==========================================
+COPY lib/* /home/app/
+
+# ==========================================
+# Install Node.js with nvm using the version
+# we specified, set it as the default one to
+# use, and then update npm
 # ==========================================
 # hadolint ignore=SC1091
 RUN . "$NVM_DIR/nvm.sh"; \
-    nvm install --latest-npm "$NODEJS_VERSION"; \
+    nvm install "$NODEJS_VERSION"; \
     nvm alias default "$NODEJS_VERSION"; \
-    nvm use default; \
-    npm config set fund=false --location=global; \
-    npm config set min-release-age="$COOLDOWN_PERIOD" --location=global
+    nvm use default
 
 # ==========================================
 # Create a directory for our SSL certificate

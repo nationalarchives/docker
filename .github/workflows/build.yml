@@ -2,18 +2,21 @@ name: Build, test and push
 
 permissions:
   contents: read
-  packages: write
 
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
+      - feature/**
+      - chore/**
+      - fix/**
   release:
     types:
       - published
   # ==========================================
   # Build the preview image every day at 03:00
-  # to download updates such as the latest LTS
-  # version of Node.js
+  # to check for new security vulnerabilities
   # ==========================================
   schedule:
     - cron: "0 3 * * *"
@@ -25,8 +28,11 @@ concurrency:
 jobs:
   python:
     name: Python
+    permissions:
+      contents: read
+      packages: write
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       IMAGE_NAME: tna-python
       DOCKERFILE_PATH: docker/tna-python
@@ -86,7 +92,7 @@ jobs:
           application-repository: nationalarchives/flask-application-template
           image: ${{ env.IMAGE_NAME }}
           image-tag: ${{ steps.build.outputs.tag }}
-          expected-user: app
+          expected-uid: 1001
           environment-overrides: |
             APPLICATION_PROTOCOL=http
         background: true
@@ -98,7 +104,7 @@ jobs:
           application-repository: nationalarchives/django-application-template
           image: ${{ env.IMAGE_NAME }}
           image-tag: ${{ steps.build.outputs.tag }}
-          expected-user: app
+          expected-uid: 1001
           environment-overrides: |
             APPLICATION_PROTOCOL=http
         background: true
@@ -110,7 +116,7 @@ jobs:
           application-repository: nationalarchives/fastapi-application-template
           image: ${{ env.IMAGE_NAME }}
           image-tag: ${{ steps.build.outputs.tag }}
-          expected-user: app
+          expected-uid: 1001
           environment-overrides: |
             APPLICATION_PROTOCOL=http
         background: true
@@ -155,8 +161,11 @@ jobs:
   python-dev:
     name: Python Dev
     needs: python
+    permissions:
+      contents: read
+      packages: write
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       IMAGE_NAME: tna-python-dev
       DOCKERFILE_PATH: docker/tna-python-dev
@@ -220,7 +229,7 @@ jobs:
           application-repository: nationalarchives/flask-application-template
           image: ${{ env.IMAGE_NAME }}
           image-tag: ${{ steps.build.outputs.tag }}
-          expected-user: root
+          expected-user: 0
         background: true
 
       - name: Test Django
@@ -230,7 +239,7 @@ jobs:
           application-repository: nationalarchives/django-application-template
           image: ${{ env.IMAGE_NAME }}
           image-tag: ${{ steps.build.outputs.tag }}
-          expected-user: root
+          expected-user: 0
         background: true
 
       - name: Test FastAPI
@@ -240,7 +249,7 @@ jobs:
           application-repository: nationalarchives/fastapi-application-template
           image: ${{ env.IMAGE_NAME }}
           image-tag: ${{ steps.build.outputs.tag }}
-          expected-user: root
+          expected-user: 0
         background: true
 
       - name: Wait for all services to stop

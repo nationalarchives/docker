@@ -13,6 +13,7 @@ FROM "$BASE_IMAGE":"$BASE_IMAGE_TAG"
 # but we redefine it here as HTTP because an
 # application might be using HTTPS
 # ==========================================
+# hadolint ignore=DL3025
 HEALTHCHECK CMD curl --fail "http://localhost:$APPLICATION_PORT/healthcheck/live/" || exit 1
 
 # ==========================================
@@ -32,7 +33,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # which are mounted during development
 # ==========================================
 # hadolint ignore=DL3002 # This is a development image so we can use the root user
-USER root
+USER 0
 
 # ==========================================
 # Update the package index files and install
@@ -48,13 +49,13 @@ RUN apt-get update; \
 # Set the versions for various tools that we
 # want to install to help with development
 # ==========================================
-ENV RUFF_VERSION=0.15.17 \
-    DJLINT_VERSION=1.39.2 \
-    DJANGO_DEBUG_TOOLBAR_VERSION=6.3.0 \
-    PRETTIER_VERSION=3.8.4 \
-    TNA_RUFF_CONFIG_VERSION=0.1.2 \
-    TNA_ESLINT_CONFIG_VERSION=0.1.8 \
-    TNA_STYLELINT_CONFIG_VERSION=0.1.4
+ENV RUFF_VERSION=0.17.6 \
+    DJLINT_VERSION=1.54.0 \
+    DJANGO_DEBUG_TOOLBAR_VERSION=8.0.0 \
+    PRETTIER_VERSION=3.10.1 \
+    TNA_RUFF_CONFIG_VERSION=0.2.0 \
+    TNA_ESLINT_CONFIG_VERSION=0.2.0 \
+    TNA_STYLELINT_CONFIG_VERSION=0.1.5
 
 # ==========================================
 # Create container labels containing version
@@ -95,8 +96,7 @@ ENV RUFF_CACHE_DIR=/home/app/.ruff_cache
 # hadolint ignore=SC1091
 RUN . tna-nvm; \
     nvm use default; \
-    npm install --global --silent --save-exact "prettier@$PRETTIER_VERSION"; \
-    npm install --global --silent --save-exact --min-release-age=0 "@nationalarchives/eslint-config@$TNA_ESLINT_CONFIG_VERSION" "@nationalarchives/stylelint-config@$TNA_STYLELINT_CONFIG_VERSION"
+    npm install --global --silent --save-exact "@nationalarchives/eslint-config@$TNA_ESLINT_CONFIG_VERSION" "@nationalarchives/stylelint-config@$TNA_STYLELINT_CONFIG_VERSION" "prettier@$PRETTIER_VERSION"
 
 # ==========================================
 # Install the tools required for linting and
@@ -104,8 +104,7 @@ RUN . tna-nvm; \
 # packages that we publish from the cooldown
 # period
 # ==========================================
-RUN python -m pip install --no-cache-dir --quiet ruff=="$RUFF_VERSION" djlint=="$DJLINT_VERSION"; \
-    python -m pip install --no-cache-dir --quiet --uploaded-prior-to=P0D tna-ruff-config=="$TNA_RUFF_CONFIG_VERSION"
+RUN python -m pip install --no-cache-dir --quiet --root-user-action=ignore ruff=="$RUFF_VERSION" tna-ruff-config=="$TNA_RUFF_CONFIG_VERSION" djlint=="$DJLINT_VERSION"
 
 # ==========================================
 # In the home directory, create two symbolic
