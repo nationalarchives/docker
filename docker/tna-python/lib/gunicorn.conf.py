@@ -27,7 +27,7 @@ preload_app = os.environ.get("PRELOAD_APP", "false").lower() == "true"
 capture_output = True
 enable_stdio_inheritance = True
 
-application_protocol = os.environ.get("APPLICATION_PROTOCOL", "https").lower()
+application_protocol = os.environ.get("APPLICATION_PROTOCOL", "http").lower()
 if application_protocol not in ("http", "https"):
     raise ValueError(
         "APPLICATION_PROTOCOL must be either 'http' or 'https', "

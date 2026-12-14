@@ -20,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Moved the installation of the Python Debug Toolbar to the Dockerfile and exposed the PYTHONPATH for it in the `tna-wsgi` script
 - Put the resource estimation and worker configuration checks in the `tna-wsgi` script behind a debug mode controlled by the `DEBUG_RESOURCES` environment variable
 - Install `libatomic1` for Node v26 support
+- Changed the default `APPLICATION_PROTOCOL` from `https` to `http` for `tna-python`
+- Moved gunicorn installation from poetry at build time to the `tna-python` Dockerfile using pip
 
 ### Deprecated
 ### Removed
