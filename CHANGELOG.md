@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated nvm to [0.42.0](https://github.com/nvm-sh/nvm/releases/tag/v0.42.0)
 - Moved the installation of the Python Debug Toolbar to the Dockerfile and exposed the PYTHONPATH for it in the `tna-wsgi` script
 - Put the resource estimation and worker configuration checks in the `tna-wsgi` script behind a debug mode controlled by the `DEBUG_RESOURCES` environment variable
+- Install `libatomic1` in `tna-python-dev` to support Node v26
 
 ### Deprecated
 ### Removed
