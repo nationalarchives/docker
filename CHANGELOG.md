@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated Django Debug Toolbar to [9.0.0](https://github.com/django-commons/django-debug-toolbar/releases/tag/9.0.0)
 - Updated Ruff to [0.17.7](https://github.com/astral-sh/ruff/releases/tag/0.17.7)
 - Updated nvm to [0.42.0](https://github.com/nvm-sh/nvm/releases/tag/v0.42.0)
+- Updated `@nationalarchives/eslint-config` to [v0.2.1](https://github.com/nationalarchives/eslint-config/releases/tag/v0.2.1)
 - Moved the installation of the Python Debug Toolbar to the Dockerfile and exposed the PYTHONPATH for it in the `tna-wsgi` script
 - Put the resource estimation and worker configuration checks in the `tna-wsgi` script behind a debug mode controlled by the `DEBUG_RESOURCES` environment variable
 - Install `libatomic1` for Node v26 support
