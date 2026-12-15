@@ -5,9 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/nationalarchives/docker/compare/v1.31.0...HEAD)
+## [Unreleased](https://github.com/nationalarchives/docker/compare/v1.32.0...HEAD)
 
 ### Added
+### Changed
+### Deprecated
+### Removed
+### Fixed
+### Security
+
+## [1.32.0](https://github.com/nationalarchives/docker/compare/v1.31.0...v1.32.0) - 2026-12-15
+
 ### Changed
 
 - Updated Node to [v26.15.0](https://github.com/nodejs/node/releases/tag/v26.15.0) (LTS release `lithium`)
@@ -20,13 +28,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated `@nationalarchives/eslint-config` to [v0.2.1](https://github.com/nationalarchives/eslint-config/releases/tag/v0.2.1)
 - Moved the installation of the Python Debug Toolbar to the Dockerfile and exposed the PYTHONPATH for it in the `tna-wsgi` script
 - Put the resource estimation and worker configuration checks in the `tna-wsgi` script behind a debug mode controlled by the `DEBUG_RESOURCES` environment variable
-- Install `libatomic1` for Node v26 support
+- Installed `libatomic1` for Node v26 support
 - Changed the default `APPLICATION_PROTOCOL` from `https` to `http` for `tna-python`
 - Moved gunicorn installation from poetry at build time to the `tna-python` Dockerfile using pip
 
-### Deprecated
-### Removed
-### Fixed
 ### Security
 
 - Removed explicit installs for `ca-certificates` and `libbrotli1` as they are now included upstream
