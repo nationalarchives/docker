@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/nationalarchives/docker/compare/v1.31.0...HEAD)
+## [Unreleased](https://github.com/nationalarchives/docker/compare/v1.32.0...HEAD)
 
 ### Added
 ### Changed
@@ -13,6 +13,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 ### Fixed
 ### Security
+
+## [1.32.0](https://github.com/nationalarchives/docker/compare/v1.31.0...v1.32.0) - 2026-12-15
+
+### Changed
+
+- Updated Node to [v26.15.0](https://github.com/nodejs/node/releases/tag/v26.15.0) (LTS release `lithium`)
+- Updated djLint to [v1.54.8](https://github.com/djlint/djLint/releases/tag/v1.54.8)
+- Updated Poetry to [2.5.3](https://github.com/python-poetry/poetry/releases/tag/2.5.3)
+- Updated Prettier to [3.10.3](https://github.com/prettier/prettier/releases/tag/3.10.3)
+- Updated Django Debug Toolbar to [9.0.0](https://github.com/django-commons/django-debug-toolbar/releases/tag/9.0.0)
+- Updated Ruff to [0.17.7](https://github.com/astral-sh/ruff/releases/tag/0.17.7)
+- Updated nvm to [0.42.0](https://github.com/nvm-sh/nvm/releases/tag/v0.42.0)
+- Updated `@nationalarchives/eslint-config` to [v0.2.1](https://github.com/nationalarchives/eslint-config/releases/tag/v0.2.1)
+- Moved the installation of the Python Debug Toolbar to the Dockerfile and exposed the PYTHONPATH for it in the `tna-wsgi` script
+- Put the resource estimation and worker configuration checks in the `tna-wsgi` script behind a debug mode controlled by the `DEBUG_RESOURCES` environment variable
+- Installed `libatomic1` for Node v26 support
+- Changed the default `APPLICATION_PROTOCOL` from `https` to `http` for `tna-python`
+- Moved gunicorn installation from poetry at build time to the `tna-python` Dockerfile using pip
+
+### Security
+
+- Removed explicit installs for `ca-certificates` and `libbrotli1` as they are now included upstream
 
 ## [1.31.0](https://github.com/nationalarchives/docker/compare/v1.30.1...v1.31.0) - 2026-11-23
 

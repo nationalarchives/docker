@@ -9,8 +9,6 @@ echo "Running tna-build in tna-python-dev...";
 
 poetry install --no-root --with dev || true
 
-poetry add "django-debug-toolbar=$DJANGO_DEBUG_TOOLBAR_VERSION"
-
 if [ -f "/app/package.json" ]
 then
   . tna-nvm
